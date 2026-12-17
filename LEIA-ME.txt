@@ -1,0 +1,9 @@
+COMO ATIVAR UMA PLACA
+1. Abra o arquivo links.json no GitHub e toque no lápis (editar).
+2. Adicione uma linha: "0003": "https://link-do-cliente",
+3. Toda linha termina com vírgula, MENOS a última.
+4. Clique em "Commit changes". Em ~1 minuto a placa funciona.
+5. Teste: abra https://SEUUSUARIO.github.io/0003 no celular.
+
+Se aparecer "Não foi possível abrir o link", provavelmente há erro
+de vírgula ou aspas no links.json. Corrija e teste de novo.

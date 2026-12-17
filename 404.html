@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Abrindo…</title>
+<style>
+  body{font-family:system-ui,sans-serif;display:flex;align-items:center;justify-content:center;
+       min-height:100vh;margin:0;padding:24px;text-align:center;color:#222;background:#fafafa}
+</style>
+</head>
+<body>
+<p id="msg">Abrindo…</p>
+<script>
+(async () => {
+  const msg = document.getElementById('msg');
+  // Pega o código do endereço: usuario.github.io/0001 -> "0001"
+  const code = location.pathname.split('/').filter(Boolean).pop() || '';
+  try {
+    // ?t= evita que o celular use uma versão antiga da lista
+    const r = await fetch('/links.json?t=' + Date.now(), { cache: 'no-store' });
+    const links = await r.json();
+    const dest = links[code];
+    if (dest && /^https:\/\//.test(dest)) {
+      location.replace(dest);
+      return;
+    }
+    msg.textContent = 'Placa ainda não ativada (' + code + ').';
+  } catch (e) {
+    msg.textContent = 'Não foi possível abrir o link agora. Tente novamente em instantes.';
+  }
+})();
+</script>
+</body>
+</html>
